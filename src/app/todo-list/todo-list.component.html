@@ -1,0 +1,27 @@
+  <main class="grid grid-cols-1 gap-4 bg-blue-200 h-screen lg:grid-cols-3 lg:gap-8 p-6">
+    <section class="rounded">
+      <div class="w-full p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+            <div class="flex justify-around mb-4">
+          <div class="rounded text-white">
+            📚 Total Tasks: {{ listTasks().length }}
+          </div>
+          <div class="rounded text-white">
+            ✅Complete Tasks: {{ completedTasks() }}
+          </div>
+          <div class="rounded text-white">
+            ❌ Pending Tasks: {{ pendingTasks() }}
+          </div>
+        </div>
+        <app-form-task (newTaskEvent)="addTaskEvent($event)"></app-form-task>
+      </div>
+    </section>
+    <section class="h-32 rounded lg:col-span-2">
+      <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+        <app-table-tasks
+          [todoList]="listTasks()"
+          (deleteTaskEvent)="deleteTask($event)"
+          (toggleStateEvent)="toggleState($event)">
+        </app-table-tasks>
+      </div>
+    </section>
+  </main>
